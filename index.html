@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>AIRPORT RUSH 8-BIT • CHECK-IN</title>
+  <title>ЛИХИЕ 90-Е • 8-BIT RUNNER</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     * {
@@ -19,7 +19,7 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: #0d1321;
+      background: #140c1c;
       font-family: 'Press Start 2P', monospace;
       touch-action: none;
     }
@@ -30,7 +30,7 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: #1d2d44;
+      background: #1f142b;
       overflow: hidden;
       cursor: pointer;
     }
@@ -54,7 +54,7 @@
       z-index: 50;
     }
     .hud-card {
-      background: #0d1321;
+      background: #140c1c;
       border: 3px solid #f0ebd8;
       box-shadow: 4px 4px 0px #000;
       padding: 8px 10px;
@@ -64,8 +64,8 @@
       color: #f0ebd8;
       font-size: 10px;
     }
-    .hud-card .gold { color: #ffcc00; }
-    .hud-card .hearts { color: #ff3355; letter-spacing: 1px; }
+    .hud-card .gold { color: #00ff66; }
+    .hud-card .hearts { color: #ff2a55; letter-spacing: 1px; }
 
     #progress-wrap {
       position: absolute;
@@ -73,7 +73,7 @@
       left: 12px;
       right: 12px;
       height: 12px;
-      background: #0d1321;
+      background: #140c1c;
       border: 3px solid #f0ebd8;
       box-shadow: 3px 3px 0px #000;
       z-index: 45;
@@ -83,7 +83,7 @@
     #progress-bar {
       height: 100%;
       width: 0%;
-      background: #00e676;
+      background: #ff2a55;
       transition: width 0.1s linear;
     }
 
@@ -92,7 +92,7 @@
       bottom: max(25px, env(safe-area-inset-bottom, 20px));
       left: 50%;
       transform: translateX(-50%);
-      background: #0d1321;
+      background: #140c1c;
       border: 3px solid #ffcc00;
       box-shadow: 4px 4px 0px #000;
       padding: 10px 14px;
@@ -109,7 +109,7 @@
     .screen-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(13, 19, 33, 0.96);
+      background: rgba(20, 12, 28, 0.96);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -130,14 +130,14 @@
       line-height: 1.3;
     }
     .subtitle {
-      color: #748cab;
+      color: #ff6b9d;
       font-size: clamp(9px, 2.6vw, 12px);
       margin-bottom: 14px;
       line-height: 1.4;
     }
     .modal-box {
       width: min(94%, 410px);
-      background: #1d2d44;
+      background: #241634;
       border: 4px solid #f0ebd8;
       box-shadow: 6px 6px 0px #000;
       padding: 16px 14px;
@@ -147,7 +147,7 @@
       width: 100%;
       padding: 12px;
       border: 3px solid #f0ebd8;
-      background: #0d1321;
+      background: #140c1c;
       color: #ffcc00;
       font-family: 'Press Start 2P', monospace;
       font-size: 13px;
@@ -160,9 +160,9 @@
       width: 100%;
       padding: 14px 12px;
       border: 3px solid #000;
-      box-shadow: inset -3px -3px 0px #b8860b, 4px 4px 0px #000;
-      background: #ffcc00;
-      color: #0d1321;
+      box-shadow: inset -3px -3px 0px #990026, 4px 4px 0px #000;
+      background: #ff2a55;
+      color: #fff;
       font-family: 'Press Start 2P', monospace;
       font-size: 12px;
       cursor: pointer;
@@ -178,7 +178,7 @@
       top: max(12px, env(safe-area-inset-top, 12px));
       right: 10px;
       font-size: 14px;
-      background: #0d1321;
+      background: #140c1c;
       border: 3px solid #f0ebd8;
       box-shadow: 3px 3px 0px #000;
       width: 36px;
@@ -192,7 +192,7 @@
     }
 
     .leader-banner {
-      background: #0d1321;
+      background: #140c1c;
       border: 2px solid #ffcc00;
       padding: 8px;
       margin-bottom: 10px;
@@ -206,7 +206,7 @@
       max-height: 165px;
       overflow-y: auto;
       margin: 8px 0 14px 0;
-      background: #0d1321;
+      background: #140c1c;
       border: 3px solid #f0ebd8;
     }
     .leader-row {
@@ -215,7 +215,7 @@
       align-items: center;
       padding: 8px;
       font-size: 9px;
-      border-bottom: 2px solid #1d2d44;
+      border-bottom: 2px solid #241634;
       text-align: left;
     }
     .leader-row.top1 {
@@ -223,7 +223,7 @@
       color: #ffcc00;
     }
     .leader-row.me {
-      border-left: 4px solid #00e676;
+      border-left: 4px solid #00ff66;
     }
   </style>
 </head>
@@ -234,12 +234,12 @@
 
   <div id="hud">
     <div class="hud-card">
-      <span class="gold">$ <span id="coin-count">0</span></span>
+      <span class="gold">📱 <span id="coin-count">0</span></span>
       <span>|</span>
       <span class="hearts" id="hearts-display">♥♥♥</span>
     </div>
     <div class="hud-card">
-      <span id="player-hud-name">PASSENGER</span>
+      <span id="player-hud-name">БРАТАН</span>
       <span class="gold"><span id="time-display">00:00</span></span>
     </div>
   </div>
@@ -253,63 +253,63 @@
   <canvas id="canvas"></canvas>
 
   <div class="screen-overlay" id="start-screen">
-    <h1 class="pixel-title">AIRPORT RUSH<br>8-BIT</h1>
-    <p class="subtitle">УСПЕЙ НА РЕГИСТРАЦИЮ ДО ЗАКРЫТИЯ ГЕЙТА!</p>
+    <h1 class="pixel-title">ЛИХИЕ 90-Е<br>8-BIT</h1>
+    <p class="subtitle">СОБЕРИ МОБИЛЫ И ДОБЕРИСЬ ДО БУМЕРА!</p>
     <div class="modal-box">
       <p style="font-size: 10px; margin-bottom: 14px; line-height: 1.5; color: #f0ebd8;">
-        БЕГИ К СТОЙКЕ CHECK-IN!<br>НАЖИМАЙ НА ЭКРАН, ЧТОБЫ ПРЫГАТЬ:
+        БЕГИ ЧЕРЕЗ РЫНОК И ЛАРЬКИ!<br>НАЖИМАЙ НА ЭКРАН, ЧТОБЫ ПРЫГАТЬ:
       </p>
-      <input type="text" id="player-name-input" class="input-field" placeholder="ИМЯ ПАССАЖИРА" maxlength="12">
-      <button class="btn-main" id="start-game-btn" type="button">START BOARDING</button>
+      <input type="text" id="player-name-input" class="input-field" placeholder="ТВОЁ ПОГОНЯЛО" maxlength="12">
+      <button class="btn-main" id="start-game-btn" type="button">ПОГНАЛИ!</button>
     </div>
   </div>
 
   <div class="screen-overlay hidden" id="waiting-screen">
-    <h1 class="pixel-title">GATE CLOSED</h1>
-    <p class="subtitle">ОЖИДАНИЕ ОТКРЫТИЯ РЕГИСТРАЦИИ</p>
+    <h1 class="pixel-title">РАЙОН ЗАКРЫТ</h1>
+    <p class="subtitle">ОЖИДАНИЕ СТАРТА ВЕЧЕРИНКИ</p>
     <div class="modal-box">
       <p style="font-size: 10px; color: #f0ebd8; line-height: 1.6;">
-        ВЕДУЩИЙ СКОРО ОТКРОЕТ ПОСАДКУ.<br>НЕ ЗАКРЫВАЙТЕ СТРАНИЦУ!
+        ВЕДУЩИЙ СКОРО ДАСТ ОТМАШКУ.<br>НЕ ЗАКРЫВАЙ СТРАНИЦУ!
       </p>
     </div>
   </div>
 
   <div class="screen-overlay hidden" id="result-screen">
-    <h1 class="pixel-title" id="result-title">CHECK-IN OK!</h1>
-    <p class="subtitle" id="result-subtitle">ВЫ УСПЕЛИ НА РЕЙС!</p>
+    <h1 class="pixel-title" id="result-title">КРАСАВЧИК!</h1>
+    <p class="subtitle" id="result-subtitle">ДОБРАЛСЯ ДО СВОИХ!</p>
     <div class="modal-box">
       <p style="font-size: 10px; color: #ffcc00; margin-bottom: 6px;" id="result-user-label"></p>
-      <p style="font-size: 18px; margin-bottom: 8px; color: #00e676;">
+      <p style="font-size: 18px; margin-bottom: 8px; color: #00ff66;">
         <span id="final-score-val">0</span> PTS
       </p>
       <div style="font-size: 8px; color: #ccc; line-height: 1.6; margin-bottom: 10px;" id="result-stats-details"></div>
       
-      <div class="leader-banner" id="current-leader-banner">ЛИДЕР РЕЙСА: ЗАГРУЗКА...</div>
+      <div class="leader-banner" id="current-leader-banner">АВТОРИТЕТ ВЕЧЕРА: ЗАГРУЗКА...</div>
 
-      <p style="font-size: 9px; color: #f0ebd8; margin-bottom: 4px;">ОБЩЕЕ ТАБЛО ПАССАЖИРОВ (LIVE)</p>
+      <p style="font-size: 9px; color: #f0ebd8; margin-bottom: 4px;">ОБЩИЙ РЕЙТИНГ РАЙОНА (LIVE)</p>
       <div class="leader-table" id="leaderboard-list"></div>
 
-      <button class="btn-main" id="retry-game-btn" type="button">СЛЕДУЮЩИЙ РЕЙС</button>
+      <button class="btn-main" id="retry-game-btn" type="button">ЕЩЁ РАЗ</button>
     </div>
   </div>
 
   <div class="screen-overlay hidden" id="admin-modal">
-    <h1 class="pixel-title" style="font-size: 18px;">DISPATCHER PANEL</h1>
+    <h1 class="pixel-title" style="font-size: 18px;">ПУЛЬТ ВЕДУЩЕГО</h1>
     <div class="modal-box" id="admin-auth-box">
       <p style="font-size: 10px; margin-bottom: 12px;">ВВЕДИТЕ PIN:</p>
       <input type="password" id="admin-pin-input" class="input-field" placeholder="PIN">
       <button class="btn-main" id="admin-login-btn" type="button">ВОЙТИ</button>
-      <button class="btn-main" style="background: #748cab; margin-top: 10px;" id="admin-close-btn" type="button">ЗАКРЫТЬ</button>
+      <button class="btn-main" style="background: #5c5470; margin-top: 10px;" id="admin-close-btn" type="button">ЗАКРЫТЬ</button>
     </div>
     <div class="modal-box hidden" id="admin-panel-box">
-      <p style="font-size: 10px; margin-bottom: 12px; color: #ffcc00;">УПРАВЛЕНИЕ ТЕРМИНАЛОМ</p>
+      <p style="font-size: 10px; margin-bottom: 12px; color: #ffcc00;">УПРАВЛЕНИЕ ИГРОЙ</p>
       <button class="btn-main" id="admin-toggle-gate-btn" style="margin-bottom: 10px; font-size: 10px;" type="button">
-        ГЕЙТ: <span id="gate-status">ОТКРЫТ</span>
+        СТАРТ: <span id="gate-status">ОТКРЫТ</span>
       </button>
-      <button class="btn-main" id="admin-reset-scores-btn" style="background: #ff3355; color: #fff; font-size: 10px; margin-bottom: 10px;" type="button">
-        СБРОСИТЬ ОБЩЕЕ ТАБЛО РЕКОРДОВ
+      <button class="btn-main" id="admin-reset-scores-btn" style="background: #d90429; color: #fff; font-size: 10px; margin-bottom: 10px;" type="button">
+        СБРОСИТЬ ОБЩИЙ РЕЙТИНГ
       </button>
-      <button class="btn-main" style="background: #748cab; font-size: 10px;" id="admin-panel-close-btn" type="button">ВЫЙТИ</button>
+      <button class="btn-main" style="background: #5c5470; font-size: 10px;" id="admin-panel-close-btn" type="button">ВЫЙТИ</button>
     </div>
   </div>
 </div>
@@ -318,9 +318,7 @@
 const DB_URL = "https://game-welcome-default-rtdb.firebaseio.com";
 let isGameGateOpen = true;
 let globalScores = [];
-let myRunId = null;
 
-// СИНХРОНИЗАЦИЯ ОБЩЕГО ТАБЛО С ОБЛАКОМ FIREBASE
 async function fetchGlobalScores() {
   try {
     const res = await fetch(`${DB_URL}/airport_leaderboard.json?t=${Date.now()}`);
@@ -334,24 +332,22 @@ async function fetchGlobalScores() {
           }
         });
       }
-      // Оставляем лучший результат каждого игрока (по имени)
       const bestByPlayer = {};
       list.forEach(item => {
-        const cleanName = (item.name || 'PASSENGER').trim().toUpperCase();
+        const cleanName = (item.name || 'БРАТАН').trim().toUpperCase();
         if (!bestByPlayer[cleanName] || item.score > bestByPlayer[cleanName].score) {
           bestByPlayer[cleanName] = { ...item, name: cleanName };
         }
       });
 
       globalScores = Object.values(bestByPlayer).sort((a, b) => b.score - a.score);
-      localStorage.setItem('AIRPORT_SCORES_CACHE', JSON.stringify(globalScores));
+      localStorage.setItem('90S_SCORES_CACHE', JSON.stringify(globalScores));
       renderLeaderboard();
       return;
     }
   } catch (e) {}
 
-  // Фолбэк на локальный кэш при отсутствии сети
-  const cached = JSON.parse(localStorage.getItem('AIRPORT_SCORES_CACHE') || '[]');
+  const cached = JSON.parse(localStorage.getItem('90S_SCORES_CACHE') || '[]');
   if (cached.length > 0 && globalScores.length === 0) {
     globalScores = cached;
   }
@@ -359,9 +355,6 @@ async function fetchGlobalScores() {
 }
 
 async function saveScore(scoreObj) {
-  myRunId = scoreObj.timestamp;
-  
-  // Оптимистично сразу обновляем локальный список до ответа сервера
   const cleanName = scoreObj.name.trim().toUpperCase();
   const existingIdx = globalScores.findIndex(s => s.name === cleanName);
   if (existingIdx >= 0) {
@@ -374,7 +367,6 @@ async function saveScore(scoreObj) {
   globalScores.sort((a, b) => b.score - a.score);
   renderLeaderboard();
 
-  // Отправка в Firebase и повторное чтение актуального общего списка
   try {
     await fetch(`${DB_URL}/airport_leaderboard.json`, {
       method: 'POST',
@@ -386,7 +378,7 @@ async function saveScore(scoreObj) {
 }
 
 async function resetAllScores() {
-  localStorage.removeItem('AIRPORT_SCORES_CACHE');
+  localStorage.removeItem('90S_SCORES_CACHE');
   globalScores = [];
   renderLeaderboard();
   try {
@@ -422,7 +414,6 @@ async function setGateStatus(open) {
   } catch (e) {}
 }
 
-// Периодическое обновление общего табло и статуса гейта
 setInterval(() => {
   syncGateStatus();
   if (gameState === 'RESULT') {
@@ -478,10 +469,12 @@ class RetroSound {
       osc.stop(this.ctx.currentTime + 0.14);
     } catch(e){}
   }
-  coin() {
+  phone() {
+    // Звук старого пейджера/мобилы 90-х
     this.init();
-    this.beep(988, 'square', 0.06, 0);
-    this.beep(1319, 'square', 0.18, 0.06);
+    this.beep(1200, 'square', 0.05, 0);
+    this.beep(1500, 'square', 0.05, 0.06);
+    this.beep(1800, 'square', 0.12, 0.12);
   }
   stomp() {
     this.init();
@@ -495,7 +488,7 @@ class RetroSound {
   }
   victory() {
     this.init();
-    const notes = [523, 659, 784, 1046, 784, 1046];
+    const notes = [440, 554, 659, 880, 659, 880];
     notes.forEach((n, idx) => this.beep(n, 'square', 0.14, idx * 0.11));
   }
 }
@@ -507,10 +500,10 @@ const ctx = canvas.getContext('2d');
 let levelWidth = 6800;
 let cameraX = 0;
 let gameState = 'START';
-let playerName = 'PASSENGER';
+let playerName = 'БРАТАН';
 let lives = 3;
-let coins = 0;
-let obstaclesCleared = 0;
+let phonesCollected = 0;
+let banditsDefeated = 0;
 let maxDistanceReached = 0;
 let startTime = 0;
 let gameTimer = 0;
@@ -522,7 +515,8 @@ function pxRect(ctx, x, y, w, h, color) {
   ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
 }
 
-class Passenger {
+// 8-БИТНЫЙ ГЕРОЙ 90-Х В МАЛИНОВОМ ПИДЖАКЕ И С ЗОЛОТОЙ ЦЕПЬЮ
+class Hero90s {
   constructor() {
     this.w = 36;
     this.h = 56;
@@ -596,74 +590,94 @@ class Passenger {
     const sy = Math.floor(this.y);
     const step = Math.floor(this.animFrame) % 2;
 
-    pxRect(ctx, sx + 2, sy + 20, 8, 18, '#e63946');
-    pxRect(ctx, sx + 4, sy + 22, 4, 6, '#f1faee');
+    // Голова, короткая стрижка и тёмные очки 90-х
+    pxRect(ctx, sx + 10, sy + 4, 16, 14, '#ffcdb2'); // лицо
+    pxRect(ctx, sx + 10, sy + 1, 16, 4, '#2b1b17');  // ежик волос
+    pxRect(ctx, sx + 16, sy + 7, 12, 4, '#000000');  // черные очки
 
-    pxRect(ctx, sx + 10, sy + 4, 16, 14, '#ffcdb2');
-    pxRect(ctx, sx + 10, sy + 0, 18, 5, '#1d3557');
-    pxRect(ctx, sx + 22, sy + 3, 10, 3, '#457b9d');
-    pxRect(ctx, sx + 20, sy + 8, 4, 4, '#000');
+    // Малиновый пиджак
+    pxRect(ctx, sx + 8, sy + 18, 20, 20, '#b51748');
+    // Белая рубашка и толстая золотая цепь
+    pxRect(ctx, sx + 15, sy + 18, 6, 16, '#ffffff');
+    pxRect(ctx, sx + 13, sy + 20, 10, 3, '#ffcc00');
+    pxRect(ctx, sx + 15, sy + 23, 6, 3, '#ffcc00');
 
-    pxRect(ctx, sx + 10, sy + 18, 16, 20, '#3a86ff');
-    pxRect(ctx, sx + 16, sy + 18, 4, 20, '#ffbe0b');
+    // Рука
+    pxRect(ctx, sx + 22, sy + 22, 10, 5, '#b51748');
+    pxRect(ctx, sx + 30, sy + 22, 4, 5, '#ffcdb2');
 
-    pxRect(ctx, sx + 22, sy + 22, 10, 5, '#ffcdb2');
-    pxRect(ctx, sx + 30, sy + 19, 6, 8, '#ffffff');
-
+    // Брюки и туфли
     if (!this.grounded) {
-      pxRect(ctx, sx + 8, sy + 38, 8, 12, '#1d3557');
-      pxRect(ctx, sx + 20, sy + 36, 8, 12, '#1d3557');
-      pxRect(ctx, sx + 6, sy + 50, 10, 6, '#fff');
-      pxRect(ctx, sx + 20, sy + 48, 10, 6, '#fff');
+      pxRect(ctx, sx + 8, sy + 38, 8, 12, '#1a1a2e');
+      pxRect(ctx, sx + 20, sy + 36, 8, 12, '#1a1a2e');
+      pxRect(ctx, sx + 6, sy + 50, 10, 6, '#000');
+      pxRect(ctx, sx + 20, sy + 48, 10, 6, '#000');
     } else if (step === 0) {
-      pxRect(ctx, sx + 6, sy + 38, 8, 14, '#1d3557');
-      pxRect(ctx, sx + 22, sy + 38, 8, 14, '#1d3557');
-      pxRect(ctx, sx + 4, sy + 52, 10, 4, '#fff');
-      pxRect(ctx, sx + 22, sy + 52, 10, 4, '#fff');
+      pxRect(ctx, sx + 6, sy + 38, 8, 14, '#1a1a2e');
+      pxRect(ctx, sx + 22, sy + 38, 8, 14, '#1a1a2e');
+      pxRect(ctx, sx + 4, sy + 52, 10, 4, '#000');
+      pxRect(ctx, sx + 22, sy + 52, 10, 4, '#000');
     } else {
-      pxRect(ctx, sx + 14, sy + 38, 8, 14, '#1d3557');
-      pxRect(ctx, sx + 14, sy + 52, 10, 4, '#fff');
+      pxRect(ctx, sx + 14, sy + 38, 8, 14, '#1a1a2e');
+      pxRect(ctx, sx + 14, sy + 52, 10, 4, '#000');
     }
   }
 }
 
-class PixelCoin {
+// 8-БИТНЫЙ СТАРЫЙ МОБИЛЬНЫЙ ТЕЛЕФОН ("КИРПИЧ" С АНТЕННОЙ)
+class RetroPhone {
   constructor(x, y) {
-    this.x = x; this.y = y; this.w = 20; this.h = 20;
+    this.x = x; this.y = y; this.w = 18; this.h = 30;
     this.collected = false;
     this.anim = Math.random() * 6;
   }
-  update() { this.anim += 0.12; }
+  update() { this.anim += 0.1; }
   draw(ctx) {
     if (this.collected) return;
     const sx = Math.floor(this.x - cameraX);
     const sy = Math.floor(this.y + Math.sin(this.anim) * 3);
-    const frame = Math.floor(this.anim) % 2;
 
-    if (frame === 0) {
-      pxRect(ctx, sx + 4, sy, 12, 20, '#ffcc00');
-      pxRect(ctx, sx, sy + 4, 20, 12, '#ffcc00');
-      pxRect(ctx, sx + 6, sy + 4, 8, 12, '#fff3b0');
-      pxRect(ctx, sx + 8, sy + 6, 4, 8, '#e09f3e');
-    } else {
-      pxRect(ctx, sx + 6, sy, 8, 20, '#ffcc00');
-      pxRect(ctx, sx + 8, sy + 4, 4, 12, '#fff3b0');
-    }
+    // Выдвижная антенна сверху
+    pxRect(ctx, sx + 12, sy - 8, 3, 8, '#adb5bd');
+    pxRect(ctx, sx + 11, sy - 10, 5, 3, '#ffcc00');
+
+    // Черный контур и серый корпус "кирпича"
+    pxRect(ctx, sx, sy, 18, 28, '#000');
+    pxRect(ctx, sx + 2, sy + 2, 14, 24, '#495057');
+    pxRect(ctx, sx + 2, sy + 2, 4, 24, '#6c757d'); // блик
+
+    // Зелёный монохромный экранчик
+    pxRect(ctx, sx + 4, sy + 4, 10, 7, '#00ff66');
+    pxRect(ctx, sx + 5, sy + 6, 6, 2, '#004b23');
+
+    // Кнопки телефона
+    pxRect(ctx, sx + 4, sy + 14, 2, 2, '#f8f9fa');
+    pxRect(ctx, sx + 8, sy + 14, 2, 2, '#f8f9fa');
+    pxRect(ctx, sx + 12, sy + 14, 2, 2, '#f8f9fa');
+
+    pxRect(ctx, sx + 4, sy + 18, 2, 2, '#f8f9fa');
+    pxRect(ctx, sx + 8, sy + 18, 2, 2, '#f8f9fa');
+    pxRect(ctx, sx + 12, sy + 18, 2, 2, '#f8f9fa');
+
+    pxRect(ctx, sx + 4, sy + 22, 2, 2, '#ff2a55');
+    pxRect(ctx, sx + 8, sy + 22, 2, 2, '#f8f9fa');
+    pxRect(ctx, sx + 12, sy + 22, 2, 2, '#00ff66');
   }
 }
 
-class PixelBlock {
-  constructor(x, y, w, h, isBlock = false, hasCoin = false) {
+// 8-БИТНЫЙ АСФАЛЬТ, БОРДЮРЫ И БОКСЫ
+class StreetBlock {
+  constructor(x, y, w, h, isBlock = false, hasPhone = false) {
     this.x = x; this.y = y; this.w = w; this.h = h;
-    this.isBlock = isBlock; this.hasCoin = hasCoin; this.bumpY = 0;
+    this.isBlock = isBlock; this.hasPhone = hasPhone; this.bumpY = 0;
   }
   hit() {
-    if (!this.hasCoin) return;
-    this.hasCoin = false;
+    if (!this.hasPhone) return;
+    this.hasPhone = false;
     this.bumpY = -8;
-    coins++;
-    sound.coin();
-    createPixelBurst(this.x + this.w / 2, this.y, '#ffcc00');
+    phonesCollected++;
+    sound.phone();
+    createPixelBurst(this.x + this.w / 2, this.y, '#00ff66');
   }
   update() { if (this.bumpY < 0) this.bumpY += 2; }
   draw(ctx) {
@@ -671,30 +685,33 @@ class PixelBlock {
     const sy = Math.floor(this.y + this.bumpY);
 
     if (this.isBlock) {
+      // Деревянный ящик с рынка с "?"
       pxRect(ctx, sx, sy, this.w, this.h, '#000');
-      pxRect(ctx, sx + 3, sy + 3, this.w - 6, this.h - 6, this.hasCoin ? '#ff9f1c' : '#5c677d');
-      pxRect(ctx, sx + 3, sy + 3, this.w - 6, 4, this.hasCoin ? '#ffbf69' : '#7d8597');
-      if (this.hasCoin) {
+      pxRect(ctx, sx + 3, sy + 3, this.w - 6, this.h - 6, this.hasPhone ? '#d97706' : '#57534e');
+      pxRect(ctx, sx + 3, sy + 3, this.w - 6, 4, this.hasPhone ? '#fbbf24' : '#78716c');
+      if (this.hasPhone) {
         ctx.fillStyle = '#000';
         ctx.font = '14px "Press Start 2P"';
         ctx.fillText('?', sx + 12, sy + 27);
       }
     } else {
-      pxRect(ctx, sx, sy, this.w, this.h, '#2b2d42');
-      pxRect(ctx, sx, sy, this.w, 8, '#8d99ae');
+      // Асфальт и черно-белый бордюр
+      pxRect(ctx, sx, sy, this.w, this.h, '#262626');
+      pxRect(ctx, sx, sy, this.w, 8, '#a3a3a3');
       pxRect(ctx, sx, sy + 8, this.w, 4, '#000');
-      for (let tx = sx; tx < sx + this.w; tx += 32) {
-        pxRect(ctx, tx, sy + 2, 16, 4, '#ffcc00');
+      for (let tx = sx; tx < sx + this.w; tx += 40) {
+        pxRect(ctx, tx, sy + 2, 20, 4, '#171717');
       }
     }
   }
 }
 
-class SuitcaseEnemy {
+// 8-БИТНЫЙ БАНДИТ В КОЖАНКЕ С ДУБИНКОЙ
+class BanditEnemy {
   constructor(x, y, range = 160, speed = 1.6) {
     this.x = x; this.y = y; this.startX = x;
     this.range = range; this.speed = speed;
-    this.w = 34; this.h = 30;
+    this.w = 36; this.h = 48;
     this.alive = true;
     this.squishedTimer = 0;
   }
@@ -712,55 +729,76 @@ class SuitcaseEnemy {
     const sy = Math.floor(this.y);
 
     if (!this.alive) {
-      pxRect(ctx, sx - 4, sy + 20, 42, 10, '#e63946');
-      pxRect(ctx, sx + 4, sy + 22, 26, 4, '#f1faee');
+      // Поверженный бандит на асфальте
+      pxRect(ctx, sx - 6, sy + 36, 46, 12, '#1a1a1a');
+      pxRect(ctx, sx + 4, sy + 38, 12, 8, '#ffcdb2');
+      pxRect(ctx, sx + 30, sy + 42, 16, 4, '#5c4033'); // упавшая дубинка
     } else {
-      pxRect(ctx, sx + 12, sy - 6, 10, 6, '#adb5bd');
-      pxRect(ctx, sx + 14, sy - 4, 6, 4, '#1d2d44');
-      pxRect(ctx, sx, sy, this.w, this.h - 4, '#000');
-      pxRect(ctx, sx + 2, sy + 2, this.w - 4, this.h - 8, '#d62828');
-      pxRect(ctx, sx + 8, sy + 2, 4, this.h - 8, '#fcbf49');
-      pxRect(ctx, sx + 22, sy + 2, 4, this.h - 8, '#fcbf49');
-      pxRect(ctx, sx + 4, sy + this.h - 4, 6, 4, '#000');
-      pxRect(ctx, sx + 24, sy + this.h - 4, 6, 4, '#000');
+      const facingLeft = this.speed < 0;
+
+      // Голова в черной вязаной шапке
+      pxRect(ctx, sx + 10, sy + 4, 16, 13, '#ffcdb2');
+      pxRect(ctx, sx + 9, sy + 0, 18, 6, '#111111');
+      // Сердитые брови и глаза
+      pxRect(ctx, sx + (facingLeft ? 11 : 19), sy + 9, 5, 3, '#000');
+
+      // Черная кожаная куртка ("косуха")
+      pxRect(ctx, sx + 7, sy + 17, 22, 19, '#171717');
+      pxRect(ctx, sx + 15, sy + 17, 6, 19, '#404040'); // футболка под курткой
+
+      // Деревянная дубинка / бита в руке
+      const batX = facingLeft ? sx - 4 : sx + 32;
+      pxRect(ctx, batX, sy + 4, 6, 22, '#6f4e37');
+      pxRect(ctx, batX - 1, sy + 2, 8, 8, '#8b5a2b'); // утолщение дубинки
+      pxRect(ctx, facingLeft ? sx + 2 : sx + 28, sy + 22, 6, 5, '#ffcdb2'); // кулак
+
+      // Спортивные штаны с лампасами (абибас)
+      pxRect(ctx, sx + 9, sy + 36, 7, 12, '#1e293b');
+      pxRect(ctx, sx + 20, sy + 36, 7, 12, '#1e293b');
+      pxRect(ctx, sx + 11, sy + 36, 2, 12, '#ffffff'); // белая полоска
+      pxRect(ctx, sx + 22, sy + 36, 2, 12, '#ffffff');
     }
   }
 }
 
-class CheckInDesk {
+// 8-БИТНЫЙ ФИНИШ: БРАТОК У ЧЁРНОГО БУМЕРА 90-Х
+class BeemerFinish {
   constructor(x, y) {
     this.x = x;
     this.y = y;
-    this.w = 96;
-    this.h = 84;
+    this.w = 130;
+    this.h = 70;
   }
   draw(ctx) {
     const sx = Math.floor(this.x - cameraX);
     const sy = Math.floor(this.y);
 
-    pxRect(ctx, sx + 10, sy - 42, 76, 26, '#000');
-    pxRect(ctx, sx + 13, sy - 39, 70, 20, '#00b4d8');
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '8px "Press Start 2P"';
-    ctx.fillText('CHECK-IN', sx + 16, sy - 25);
-    pxRect(ctx, sx + 44, sy - 16, 8, 24, '#adb5bd');
+    // Стоящий рядом товарищ в малиновом пиджаке
+    const bx = sx + 8;
+    const by = sy + 14;
+    pxRect(ctx, bx + 6, by, 14, 12, '#ffcdb2');
+    pxRect(ctx, bx + 6, by - 2, 14, 4, '#2b1b17');
+    pxRect(ctx, bx + 4, by + 12, 18, 22, '#b51748');
+    pxRect(ctx, bx + 6, by + 34, 14, 16, '#1a1a2e');
 
-    const ax = sx + 34;
-    const ay = sy + 6;
-    pxRect(ctx, ax + 6, ay, 16, 14, '#ffcdb2');
-    pxRect(ctx, ax + 6, ay - 2, 16, 5, '#003049');
-    pxRect(ctx, ax + 8, ay + 5, 3, 3, '#000');
-    pxRect(ctx, ax + 4, ay + 14, 20, 22, '#003049');
-    pxRect(ctx, ax + 11, ay + 14, 6, 10, '#fff');
-    pxRect(ctx, ax + 13, ay + 16, 2, 8, '#e63946');
-
-    pxRect(ctx, sx, sy + 34, this.w, 50, '#000');
-    pxRect(ctx, sx + 3, sy + 37, this.w - 6, 44, '#f8f9fa');
-    pxRect(ctx, sx + 3, sy + 37, this.w - 6, 10, '#0077b6');
-    pxRect(ctx, sx + 14, sy + 56, 68, 14, '#ffcc00');
-
-    pxRect(ctx, sx + 12, sy + 20, 18, 14, '#2b2d42');
-    pxRect(ctx, sx + 14, sy + 22, 14, 10, '#90e0ef');
+    // Черный тонированный седан 90-х ("Бумер")
+    const cx = sx + 34;
+    const cy = sy + 22;
+    // Крыша и стойки
+    pxRect(ctx, cx + 18, cy, 56, 18, '#0a0a0a');
+    pxRect(ctx, cx + 22, cy + 3, 22, 13, '#1e293b'); // переднее тонированное стекло
+    pxRect(ctx, cx + 48, cy + 3, 22, 13, '#1e293b'); // заднее тонированное стекло
+    // Кузов
+    pxRect(ctx, cx, cy + 16, 96, 22, '#0a0a0a');
+    pxRect(ctx, cx + 2, cy + 22, 92, 3, '#404040'); // молдинг
+    // Фары и поворотники
+    pxRect(ctx, cx, cy + 20, 6, 6, '#ffcc00');
+    pxRect(ctx, cx + 90, cy + 20, 6, 6, '#ff2a55');
+    // Колеса с литыми дисками
+    pxRect(ctx, cx + 12, cy + 32, 18, 16, '#000');
+    pxRect(ctx, cx + 16, cy + 36, 10, 8, '#cbd5e1');
+    pxRect(ctx, cx + 66, cy + 32, 18, 16, '#000');
+    pxRect(ctx, cx + 70, cy + 36, 10, 8, '#cbd5e1');
   }
 }
 
@@ -777,17 +815,18 @@ function createPixelBurst(x, y, color) {
   }
 }
 
-let passenger = new Passenger();
+let hero = new Hero90s();
 let platforms = [];
 let enemies = [];
-let floatingCoins = [];
-let checkInDesk = null;
+let floatingPhones = [];
+let beemerFinish = null;
 
 function buildLevel() {
-  platforms = []; enemies = []; floatingCoins = []; levelWidth = 6800;
+  platforms = []; enemies = []; floatingPhones = []; levelWidth = 6800;
   groundY = Math.max(260, Math.floor(canvas.height * 0.66));
 
-  const floorSections = [
+  // Участки асфальта с ямами на дороге
+  const roadSections = [
     { x: 0, w: 850 },
     { x: 1050, w: 900 },
     { x: 2150, w: 950 },
@@ -795,92 +834,146 @@ function buildLevel() {
     { x: 4450, w: 950 },
     { x: 5600, w: 1200 }
   ];
-  floorSections.forEach(seg => {
-    platforms.push(new PixelBlock(seg.x, groundY, seg.w, canvas.height - groundY + 120));
+  roadSections.forEach(seg => {
+    platforms.push(new StreetBlock(seg.x, groundY, seg.w, canvas.height - groundY + 120));
   });
 
-  platforms.push(new PixelBlock(925, groundY - 60, 95, 22));
-  platforms.push(new PixelBlock(2025, groundY - 65, 95, 22));
-  platforms.push(new PixelBlock(3175, groundY - 70, 95, 22));
-  platforms.push(new PixelBlock(4325, groundY - 65, 95, 22));
-  platforms.push(new PixelBlock(5475, groundY - 70, 95, 22));
+  // Плиты перекрытий над ямами
+  platforms.push(new StreetBlock(925, groundY - 60, 95, 22));
+  platforms.push(new StreetBlock(2025, groundY - 65, 95, 22));
+  platforms.push(new StreetBlock(3175, groundY - 70, 95, 22));
+  platforms.push(new StreetBlock(4325, groundY - 65, 95, 22));
+  platforms.push(new StreetBlock(5475, groundY - 70, 95, 22));
 
+  // Рыночные ящики "?"
   for (let x = 320; x < 6200; x += 240) {
     const inPit = (x > 800 && x < 1100) || (x > 1900 && x < 2200) || 
                   (x > 3050 && x < 3350) || (x > 4200 && x < 4500) || 
                   (x > 5350 && x < 5650);
     if (!inPit && Math.random() > 0.35) {
-      platforms.push(new PixelBlock(x, groundY - 110 - (x % 3) * 28, 38, 38, true, true));
+      platforms.push(new StreetBlock(x, groundY - 110 - (x % 3) * 28, 38, 38, true, true));
     }
   }
 
-  for (let cx = 160; cx < 6300; cx += 90) {
+  // Старые мобильные телефоны по пути
+  for (let cx = 160; cx < 6300; cx += 95) {
     const inPit = (cx > 820 && cx < 1080) || (cx > 1920 && cx < 2180) || 
                   (cx > 3070 && cx < 3330) || (cx > 4220 && cx < 4480) || 
                   (cx > 5370 && cx < 5630);
     if (!inPit) {
-      floatingCoins.push(new PixelCoin(cx, groundY - 42));
+      floatingPhones.push(new RetroPhone(cx, groundY - 46));
     }
   }
 
+  // Дуги телефонов над ямами
   const pitArcs = [
-    { startX: 840, endX: 1060, peakY: groundY - 115 },
-    { startX: 1940, endX: 2160, peakY: groundY - 120 },
-    { startX: 3090, endX: 3310, peakY: groundY - 125 },
-    { startX: 4240, endX: 4460, peakY: groundY - 120 },
-    { startX: 5390, endX: 5610, peakY: groundY - 125 }
+    { startX: 840, endX: 1060, peakY: groundY - 120 },
+    { startX: 1940, endX: 2160, peakY: groundY - 125 },
+    { startX: 3090, endX: 3310, peakY: groundY - 130 },
+    { startX: 4240, endX: 4460, peakY: groundY - 125 },
+    { startX: 5390, endX: 5610, peakY: groundY - 130 }
   ];
   pitArcs.forEach(arc => {
     for (let i = 0; i < 5; i++) {
       const t = i / 4;
       const x = arc.startX + (arc.endX - arc.startX) * t;
       const y = arc.peakY + Math.sin(t * Math.PI) * -35;
-      floatingCoins.push(new PixelCoin(x, y));
+      floatingPhones.push(new RetroPhone(x, y));
     }
   });
 
-  const suitcaseSpots = [380, 620, 1280, 1620, 2380, 2780, 3520, 3960, 4680, 5120, 5820, 6160];
-  suitcaseSpots.forEach(ex => {
-    enemies.push(new SuitcaseEnemy(ex, groundY - 30, 100, 1.4 + (ex / 6500)));
+  // Бандиты с дубинками
+  const banditSpots = [380, 620, 1280, 1620, 2380, 2780, 3520, 3960, 4680, 5120, 5820, 6160];
+  banditSpots.forEach(ex => {
+    enemies.push(new BanditEnemy(ex, groundY - 48, 100, 1.4 + (ex / 6500)));
   });
 
-  checkInDesk = new CheckInDesk(6480, groundY - 84);
+  // Финиш: черный бумер и свой человек
+  beemerFinish = new BeemerFinish(6460, groundY - 70);
 }
 
-function drawAirportBackground(ctx) {
-  pxRect(ctx, 0, 0, canvas.width, groundY, '#3d5a80');
+// 8-БИТНЫЙ ЗАДНИЙ ФОН 90-Х: ПАНЕЛЬНЫЕ МНОГОЭТАЖКИ, РЫНОК И ЛАРЬКИ
+function draw90sBackground(ctx) {
+  // Закатное фиолетово-малиновое небо 90-х
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+  skyGrad.addColorStop(0, '#180d29');
+  skyGrad.addColorStop(0.55, '#3c1e4a');
+  skyGrad.addColorStop(1, '#7a2e4d');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, canvas.width, groundY);
 
-  const cloudOff = -cameraX * 0.12;
-  for (let i = 0; i < 12; i++) {
-    const cx = ((cloudOff + i * 320) % (canvas.width + 320)) - 80;
-    const cy = 60 + (i % 3) * 35;
-    pxRect(ctx, cx, cy, 64, 16, '#e0fbfc');
-    pxRect(ctx, cx + 12, cy - 10, 40, 10, '#e0fbfc');
+  // 1. ДАЛЬНИЙ ПЛАН: ПАНЕЛЬНЫЕ МНОГОЭТАЖКИ (ХРУЩЁВКИ / ДЕВЯТИЭТАЖКИ)
+  const panelOff = -cameraX * 0.2;
+  for (let b = 0; b < 14; b++) {
+    const bx = panelOff + b * 240;
+    const bh = 160 + (b % 3) * 35;
+    const by = groundY - bh;
+    const bw = 180;
+
+    // Бетонная коробка дома
+    pxRect(ctx, bx, by, bw, bh, '#232536');
+    pxRect(ctx, bx, by, bw, 6, '#383b54'); // крыша
+    // Швы между панелями
+    for (let py = by + 24; py < groundY; py += 24) {
+      pxRect(ctx, bx, py, bw, 2, '#181926');
+    }
+
+    // Светящиеся и тёмные окна квартир
+    for (let wy = by + 12; wy < groundY - 24; wy += 24) {
+      for (let wx = bx + 14; wx < bx + bw - 20; wx += 26) {
+        const isLit = ((wx + wy + b * 7) % 5 === 0);
+        pxRect(ctx, wx, wy, 14, 14, isLit ? '#ffd166' : '#12131c');
+      }
+    }
   }
 
-  const planeX = ((Date.now() * 0.04 - cameraX * 0.15) % (canvas.width + 400)) - 120;
-  const planeY = 95;
-  pxRect(ctx, planeX, planeY, 56, 12, '#ffffff');
-  pxRect(ctx, planeX + 44, planeY + 4, 16, 8, '#ffffff');
-  pxRect(ctx, planeX + 4, planeY - 12, 10, 12, '#e63946');
-  pxRect(ctx, planeX + 20, planeY + 6, 18, 6, '#98c1d9');
-  pxRect(ctx, planeX + 12, planeY + 3, 28, 3, '#0077b6');
+  // 2. СРЕДНИЙ ПЛАН: ВЕЩЕВОЙ РЫНОК И КОММЕРЧЕСКИЕ ЛАРЬКИ 90-Х
+  const streetOff = -cameraX * 0.45;
+  for (let s = 0; s < 16; s++) {
+    const sx = streetOff + s * 340 + 40;
 
-  const winOff = -cameraX * 0.3;
-  for (let wx = winOff % 160 - 160; wx < canvas.width + 160; wx += 160) {
-    pxRect(ctx, wx, 0, 10, groundY, '#1d2d44');
-    pxRect(ctx, wx, 140, 160, 8, '#1d2d44');
-  }
+    if (s % 2 === 0) {
+      // КОММЕРЧЕСКИЙ ЛАРЁК ("ЛАРЕК 24" / "КАССЕТЫ")
+      const kw = 110;
+      const kh = 76;
+      const ky = groundY - kh;
 
-  for (let b = 0; b < 5; b++) {
-    const bx = winOff + 220 + b * 1400;
-    pxRect(ctx, bx, 35, 130, 56, '#000');
-    pxRect(ctx, bx + 4, 39, 122, 48, '#0d1321');
-    ctx.fillStyle = '#ffcc00';
-    ctx.font = '8px "Press Start 2P"';
-    ctx.fillText('FLIGHT 777', bx + 12, 56);
-    ctx.fillStyle = '#00e676';
-    ctx.fillText('BOARDING >', bx + 12, 74);
+      pxRect(ctx, sx, ky, kw, kh, '#000');
+      pxRect(ctx, sx + 3, ky + 3, kw - 6, kh - 3, '#1d3557'); // синий металлический корпус
+      // Козырек и вывеска
+      pxRect(ctx, sx - 4, ky - 14, kw + 8, 16, '#e63946');
+      ctx.fillStyle = '#ffcc00';
+      ctx.font = '7px "Press Start 2P"';
+      ctx.fillText(s % 4 === 0 ? 'ЛАРЕК 24' : 'КАССЕТЫ', sx + 14, ky - 3);
+
+      // Витрина с решеткой и товарами
+      pxRect(ctx, sx + 16, ky + 14, 78, 34, '#fefae0');
+      pxRect(ctx, sx + 22, ky + 20, 14, 10, '#ff2a55');
+      pxRect(ctx, sx + 42, ky + 20, 14, 10, '#00ff66');
+      pxRect(ctx, sx + 62, ky + 20, 14, 10, '#3a86ff');
+      // Окошко выдачи
+      pxRect(ctx, sx + 44, ky + 34, 22, 14, '#111');
+    } else {
+      // ПАЛАТКА ВЕЩЕВОГО РЫНКА С ПОЛОСАТЫМ ТЕНТОМ
+      const mw = 130;
+      const mh = 68;
+      const my = groundY - mh;
+
+      // Опоры палатки
+      pxRect(ctx, sx + 6, my + 16, 4, mh - 16, '#94a3b8');
+      pxRect(ctx, sx + mw - 10, my + 16, 4, mh - 16, '#94a3b8');
+
+      // Полосатый красно-белый тент крыши
+      for (let tx = 0; tx < mw; tx += 13) {
+        pxRect(ctx, sx + tx, my, 13, 18, (tx / 13) % 2 === 0 ? '#e63946' : '#f8f9fa');
+      }
+
+      // Прилавок с товаром ("джинсы / кроссовки")
+      pxRect(ctx, sx + 4, groundY - 26, mw - 8, 26, '#5c4033');
+      pxRect(ctx, sx + 14, groundY - 34, 24, 8, '#3a86ff'); // стопка джинсов
+      pxRect(ctx, sx + 50, groundY - 34, 24, 8, '#ffcc00'); // коробки
+      pxRect(ctx, sx + 86, groundY - 34, 24, 8, '#ff2a55');
+    }
   }
 }
 
@@ -897,52 +990,54 @@ function gameLoop() {
     const m = String(Math.floor(gameTimer / 60)).padStart(2, '0');
     const s = String(gameTimer % 60).padStart(2, '0');
     document.getElementById('time-display').textContent = `${m}:${s}`;
-    document.getElementById('coin-count').textContent = coins;
+    document.getElementById('coin-count').textContent = phonesCollected;
 
-    passenger.update(platforms);
+    hero.update(platforms);
 
-    const progressPct = Math.min(100, Math.round((passenger.x / 6480) * 100));
+    const progressPct = Math.min(100, Math.round((hero.x / 6460) * 100));
     document.getElementById('progress-bar').style.width = `${progressPct}%`;
 
-    cameraX = passenger.x - canvas.width * 0.32;
+    cameraX = hero.x - canvas.width * 0.32;
     if (cameraX < 0) cameraX = 0;
     if (cameraX > levelWidth - canvas.width) cameraX = levelWidth - canvas.width;
 
-    floatingCoins.forEach(coin => {
-      if (!coin.collected) {
-        coin.update();
+    // Сбор старых мобильных телефонов
+    floatingPhones.forEach(phone => {
+      if (!phone.collected) {
+        phone.update();
         if (
-          passenger.x < coin.x + coin.w &&
-          passenger.x + passenger.w > coin.x &&
-          passenger.y < coin.y + coin.h &&
-          passenger.y + passenger.h > coin.y
+          hero.x < phone.x + phone.w &&
+          hero.x + hero.w > phone.x &&
+          hero.y < phone.y + phone.h &&
+          hero.y + hero.h > phone.y
         ) {
-          coin.collected = true;
-          coins++;
-          sound.coin();
-          createPixelBurst(coin.x + coin.w / 2, coin.y + coin.h / 2, '#ffcc00');
+          phone.collected = true;
+          phonesCollected++;
+          sound.phone();
+          createPixelBurst(phone.x + phone.w / 2, phone.y + phone.h / 2, '#00ff66');
         }
       }
     });
 
+    // Столкновение с бандитами: прыжок сверху побеждает, столкновение сбоку отнимает жизнь
     enemies.forEach(e => {
       e.update();
       if (e.alive) {
-        const overlapX = passenger.x < e.x + e.w && passenger.x + passenger.w > e.x;
-        const overlapY = passenger.y < e.y + e.h && passenger.y + passenger.h > e.y;
+        const overlapX = hero.x < e.x + e.w && hero.x + hero.w > e.x;
+        const overlapY = hero.y < e.y + e.h && hero.y + hero.h > e.y;
 
         if (overlapX && overlapY) {
-          const isStomp = passenger.vy > 0 && (passenger.y + passenger.h - passenger.vy) <= (e.y + 16);
+          const isStomp = hero.vy > 0 && (hero.y + hero.h - hero.vy) <= (e.y + 20);
 
           if (isStomp) {
             e.alive = false;
-            passenger.vy = -10.5;
+            hero.vy = -10.5;
             sound.stomp();
-            createPixelBurst(e.x + e.w / 2, e.y + e.h / 2, '#e63946');
-            coins += 2;
-            obstaclesCleared++;
+            createPixelBurst(e.x + e.w / 2, e.y + e.h / 2, '#ff2a55');
+            phonesCollected += 2;
+            banditsDefeated++;
           } else {
-            if (passenger.invulnerableTimer === 0) {
+            if (hero.invulnerableTimer === 0) {
               handlePlayerHit();
             }
           }
@@ -951,15 +1046,15 @@ function gameLoop() {
     });
 
     platforms.forEach(p => p.update());
-    if (Math.abs(passenger.x - checkInDesk.x) < 45) completeGame(true);
+    if (Math.abs(hero.x - beemerFinish.x) < 45) completeGame(true);
   }
 
-  drawAirportBackground(ctx);
+  draw90sBackground(ctx);
   platforms.forEach(p => p.draw(ctx));
-  floatingCoins.forEach(c => c.draw(ctx));
+  floatingPhones.forEach(c => c.draw(ctx));
   enemies.forEach(e => e.draw(ctx));
-  if (checkInDesk) checkInDesk.draw(ctx);
-  passenger.draw(ctx);
+  if (beemerFinish) beemerFinish.draw(ctx);
+  hero.draw(ctx);
 
   particles.forEach((pt, idx) => {
     pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.25; pt.alpha -= 0.04;
@@ -975,8 +1070,8 @@ function handlePlayerHit() {
   if (lives <= 0) {
     completeGame(false);
   } else {
-    passenger.invulnerableTimer = 110;
-    passenger.vy = -6;
+    hero.invulnerableTimer = 110;
+    hero.vy = -6;
   }
 }
 
@@ -985,17 +1080,17 @@ function handlePitFall() {
   if (lives <= 0) {
     completeGame(false);
   } else {
-    let targetX = passenger.x + 160;
+    let targetX = hero.x + 160;
     for (let p of platforms) {
-      if (p.x > passenger.x && !p.isBlock) {
+      if (p.x > hero.x && !p.isBlock) {
         targetX = p.x + 30;
         break;
       }
     }
-    passenger.x = targetX;
-    passenger.y = groundY - 90;
-    passenger.vy = -4;
-    passenger.invulnerableTimer = 110;
+    hero.x = targetX;
+    hero.y = groundY - 90;
+    hero.vy = -4;
+    hero.invulnerableTimer = 110;
   }
 }
 
@@ -1011,7 +1106,7 @@ function startGame() {
 
   sound.init();
   const nameInput = inputEl ? inputEl.value.trim().toUpperCase() : '';
-  playerName = nameInput || 'PASSENGER';
+  playerName = nameInput || 'БРАТАН';
   document.getElementById('player-hud-name').textContent = playerName;
 
   if (!isGameGateOpen) {
@@ -1023,11 +1118,11 @@ function startGame() {
 }
 
 function launchRun() {
-  lives = 3; coins = 0; obstaclesCleared = 0; maxDistanceReached = 80;
+  lives = 3; phonesCollected = 0; banditsDefeated = 0; maxDistanceReached = 80;
   startTime = Date.now();
   updateLivesHUD();
   buildLevel();
-  passenger.reset();
+  hero.reset();
   document.getElementById('hud').style.display = 'flex';
   document.getElementById('progress-wrap').style.display = 'block';
   document.getElementById('tap-hint').style.display = 'block';
@@ -1043,10 +1138,10 @@ function completeGame(isVictory) {
 
   if (isVictory) sound.victory();
 
-  const distancePct = Math.min(100, Math.round((maxDistanceReached / 6480) * 100));
+  const distancePct = Math.min(100, Math.round((maxDistanceReached / 6460) * 100));
   const distanceScore = distancePct * 30;
-  const coinScore = coins * 100;
-  const obstacleScore = obstaclesCleared * 150;
+  const phoneScore = phonesCollected * 100;
+  const banditScore = banditsDefeated * 150;
 
   let totalScore = 0;
   let breakdownText = "";
@@ -1055,28 +1150,28 @@ function completeGame(isVictory) {
     const timeBonus = Math.max(0, (120 - gameTimer) * 15);
     const lifeBonus = lives * 500;
     const winBonus = 1000;
-    totalScore = distanceScore + coinScore + obstacleScore + timeBonus + lifeBonus + winBonus;
+    totalScore = distanceScore + phoneScore + banditScore + timeBonus + lifeBonus + winBonus;
 
-    document.getElementById('result-title').textContent = "CHECK-IN OK!";
-    document.getElementById('result-title').style.color = "#00e676";
-    document.getElementById('result-subtitle').textContent = "ПОСАДОЧНЫЙ ТАЛОН ПОЛУЧЕН!";
-    document.getElementById('result-user-label').textContent = `${playerName}, ОТЛИЧНЫЙ РЕЙС!`;
+    document.getElementById('result-title').textContent = "КРАСАВЧИК!";
+    document.getElementById('result-title').style.color = "#00ff66";
+    document.getElementById('result-subtitle').textContent = "ДОБРАЛСЯ ДО БУМЕРА!";
+    document.getElementById('result-user-label').textContent = `${playerName}, ЧЁТКИЙ ПРОХОД!`;
     breakdownText = `
-      ПУТЬ: ${distancePct}% (+${distanceScore}) | МИЛИ: ${coins} (+${coinScore})<br>
-      ЧЕМОДАНЫ: ${obstaclesCleared} (+${obstacleScore}) | ЖИЗНИ: ${lives} (+${lifeBonus})<br>
-      БОНУС ПОСАДКИ: +${winBonus} | ВРЕМЯ: ${gameTimer}С (+${timeBonus})
+      ПУТЬ: ${distancePct}% (+${distanceScore}) | МОБИЛЫ: ${phonesCollected} (+${phoneScore})<br>
+      БАНДИТЫ: ${banditsDefeated} (+${banditScore}) | ЖИЗНИ: ${lives} (+${lifeBonus})<br>
+      БОНУС ФИНИША: +${winBonus} | ВРЕМЯ: ${gameTimer}С (+${timeBonus})
     `;
   } else {
-    const rawScore = distanceScore + coinScore + obstacleScore;
+    const rawScore = distanceScore + phoneScore + banditScore;
     totalScore = Math.round(rawScore * 0.75);
 
-    document.getElementById('result-title').textContent = "MISSED FLIGHT!";
-    document.getElementById('result-title').style.color = "#ff3355";
-    document.getElementById('result-subtitle').textContent = "РЕГИСТРАЦИЯ ЗАКРЫЛАСЬ!";
-    document.getElementById('result-user-label').textContent = `${playerName}, ОЧКИ СОХРАНЕНЫ!`;
+    document.getElementById('result-title').textContent = "ПОТРАЧЕНО!";
+    document.getElementById('result-title').style.color = "#ff2a55";
+    document.getElementById('result-subtitle').textContent = "БАНДИТЫ ПЕРЕХВАТИЛИ НА РАЙОНЕ!";
+    document.getElementById('result-user-label').textContent = `${playerName}, ОЧКИ В ЗАЧЁТЕ!`;
     breakdownText = `
-      ПУТЬ: ${distancePct}% (+${distanceScore}) | МИЛИ: ${coins} (+${coinScore})<br>
-      ЧЕМОДАНЫ: ${obstaclesCleared} (+${obstacleScore})<br>
+      ПУТЬ: ${distancePct}% (+${distanceScore}) | МОБИЛЫ: ${phonesCollected} (+${phoneScore})<br>
+      БАНДИТЫ: ${banditsDefeated} (+${banditScore})<br>
       <span style="color:#ffcc00;">ЗАЧЕТ 75%: ${totalScore} PTS</span>
     `;
   }
@@ -1101,13 +1196,13 @@ function renderLeaderboard() {
   box.innerHTML = '';
 
   if (globalScores.length === 0) {
-    leaderBanner.textContent = 'ЛИДЕР РЕЙСА: ПОКА НЕТ ДАННЫХ';
+    leaderBanner.textContent = 'АВТОРИТЕТ ВЕЧЕРА: ПОКА НЕТ ДАННЫХ';
     box.innerHTML = '<div class="leader-row"><span>ЗАГРУЗКА РЕЗУЛЬТАТОВ...</span></div>';
     return;
   }
 
   const topPlayer = globalScores[0];
-  leaderBanner.innerHTML = `👑 ЛИДЕР РЕЙСА: <span style="color:#00e676;">${topPlayer.name}</span> — ${topPlayer.score} PTS`;
+  leaderBanner.innerHTML = `👑 АВТОРИТЕТ ВЕЧЕРА: <span style="color:#00ff66;">${topPlayer.name}</span> — ${topPlayer.score} PTS`;
 
   globalScores.forEach((item, index) => {
     const isMe = item.name === playerName;
@@ -1149,7 +1244,7 @@ document.getElementById('admin-login-btn').onclick = (e) => {
 };
 function updateAdminGateBtn() {
   document.getElementById('gate-status').textContent = isGameGateOpen ? 'ОТКРЫТ' : 'ЗАКРЫТ';
-  document.getElementById('admin-toggle-gate-btn').style.background = isGameGateOpen ? '#00e676' : '#ff9f1c';
+  document.getElementById('admin-toggle-gate-btn').style.background = isGameGateOpen ? '#00ff66' : '#ff9f1c';
 }
 document.getElementById('admin-toggle-gate-btn').onclick = (e) => {
   e.stopPropagation();
@@ -1157,9 +1252,9 @@ document.getElementById('admin-toggle-gate-btn').onclick = (e) => {
 };
 document.getElementById('admin-reset-scores-btn').onclick = (e) => {
   e.stopPropagation();
-  if (confirm('СБРОСИТЬ ОБЩЕЕ ТАБЛО РЕКОРДОВ У ВСЕХ ИГРОКОВ?')) {
+  if (confirm('СБРОСИТЬ ОБЩИЙ РЕЙТИНГ У ВСЕХ ИГРОКОВ?')) {
     resetAllScores();
-    alert('ОБЩЕЕ ТАБЛО ОЧИЩЕНО!');
+    alert('РЕЙТИНГ ОЧИЩЕН!');
   }
 };
 document.getElementById('admin-panel-close-btn').onclick = (e) => {
@@ -1196,7 +1291,6 @@ document.getElementById('retry-game-btn').onclick = (e) => {
   launchRun();
 };
 
-// Первичная загрузка общего рейтинга и статуса гейта при открытии
 syncGateStatus();
 fetchGlobalScores();
 gameLoop();
