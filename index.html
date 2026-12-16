@@ -173,6 +173,23 @@
       box-shadow: 2px 2px 0px #000;
     }
 
+    .btn-admin-start {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 8px;
+      border: 2px solid #748cab;
+      background: #140c1c;
+      color: #a8b2d1;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-admin-start:active {
+      background: #2b4162;
+      color: #ffcc00;
+    }
+
     .admin-gear {
       position: absolute;
       top: max(12px, env(safe-area-inset-top, 12px));
@@ -187,8 +204,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 120;
+      z-index: 180;
       color: #ffcc00;
+    }
+
+    #admin-modal {
+      z-index: 200;
     }
 
     .leader-banner {
@@ -261,6 +282,7 @@
       </p>
       <input type="text" id="player-name-input" class="input-field" placeholder="ТВОЁ ПОГОНЯЛО" maxlength="12">
       <button class="btn-main" id="start-game-btn" type="button">ПОГНАЛИ!</button>
+      <button class="btn-admin-start" id="start-admin-btn" type="button">⚙ ПУЛЬТ ВЕДУЩЕГО / СБРОС</button>
     </div>
   </div>
 
@@ -299,7 +321,7 @@
       <p style="font-size: 10px; margin-bottom: 12px;">ВВЕДИТЕ PIN:</p>
       <input type="password" id="admin-pin-input" class="input-field" placeholder="PIN">
       <button class="btn-main" id="admin-login-btn" type="button">ВОЙТИ</button>
-      <button class="btn-main" style="background: #5c5470; margin-top: 10px;" id="admin-close-btn" type="button">ЗАКРЫТЬ</button>
+      <button class="btn-main" style="background: #5c5470; box-shadow: inset -3px -3px 0px #332e40, 4px 4px 0px #000; margin-top: 10px;" id="admin-close-btn" type="button">ЗАКРЫТЬ</button>
     </div>
     <div class="modal-box hidden" id="admin-panel-box">
       <p style="font-size: 10px; margin-bottom: 12px; color: #ffcc00;">УПРАВЛЕНИЕ ИГРОЙ</p>
@@ -307,9 +329,9 @@
         СТАРТ: <span id="gate-status">ОТКРЫТ</span>
       </button>
       <button class="btn-main" id="admin-reset-scores-btn" style="background: #d90429; color: #fff; font-size: 10px; margin-bottom: 10px;" type="button">
-        СБРОСИТЬ ОБЩИЙ РЕЙТИНГ
+        🗑️ СБРОСИТЬ ОБЩИЙ РЕЙТИНГ
       </button>
-      <button class="btn-main" style="background: #5c5470; font-size: 10px;" id="admin-panel-close-btn" type="button">ВЫЙТИ</button>
+      <button class="btn-main" style="background: #5c5470; box-shadow: inset -3px -3px 0px #332e40, 4px 4px 0px #000; font-size: 10px;" id="admin-panel-close-btn" type="button">ВЫЙТИ</button>
     </div>
   </div>
 </div>
@@ -470,7 +492,6 @@ class RetroSound {
     } catch(e){}
   }
   phone() {
-    // Звук старого пейджера/мобилы 90-х
     this.init();
     this.beep(1200, 'square', 0.05, 0);
     this.beep(1500, 'square', 0.05, 0.06);
@@ -515,7 +536,6 @@ function pxRect(ctx, x, y, w, h, color) {
   ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
 }
 
-// 8-БИТНЫЙ ГЕРОЙ 90-Х В МАЛИНОВОМ ПИДЖАКЕ И С ЗОЛОТОЙ ЦЕПЬЮ
 class Hero90s {
   constructor() {
     this.w = 36;
@@ -590,23 +610,18 @@ class Hero90s {
     const sy = Math.floor(this.y);
     const step = Math.floor(this.animFrame) % 2;
 
-    // Голова, короткая стрижка и тёмные очки 90-х
-    pxRect(ctx, sx + 10, sy + 4, 16, 14, '#ffcdb2'); // лицо
-    pxRect(ctx, sx + 10, sy + 1, 16, 4, '#2b1b17');  // ежик волос
-    pxRect(ctx, sx + 16, sy + 7, 12, 4, '#000000');  // черные очки
+    pxRect(ctx, sx + 10, sy + 4, 16, 14, '#ffcdb2');
+    pxRect(ctx, sx + 10, sy + 1, 16, 4, '#2b1b17');
+    pxRect(ctx, sx + 16, sy + 7, 12, 4, '#000000');
 
-    // Малиновый пиджак
     pxRect(ctx, sx + 8, sy + 18, 20, 20, '#b51748');
-    // Белая рубашка и толстая золотая цепь
     pxRect(ctx, sx + 15, sy + 18, 6, 16, '#ffffff');
     pxRect(ctx, sx + 13, sy + 20, 10, 3, '#ffcc00');
     pxRect(ctx, sx + 15, sy + 23, 6, 3, '#ffcc00');
 
-    // Рука
     pxRect(ctx, sx + 22, sy + 22, 10, 5, '#b51748');
     pxRect(ctx, sx + 30, sy + 22, 4, 5, '#ffcdb2');
 
-    // Брюки и туфли
     if (!this.grounded) {
       pxRect(ctx, sx + 8, sy + 38, 8, 12, '#1a1a2e');
       pxRect(ctx, sx + 20, sy + 36, 8, 12, '#1a1a2e');
@@ -624,7 +639,6 @@ class Hero90s {
   }
 }
 
-// 8-БИТНЫЙ СТАРЫЙ МОБИЛЬНЫЙ ТЕЛЕФОН ("КИРПИЧ" С АНТЕННОЙ)
 class RetroPhone {
   constructor(x, y) {
     this.x = x; this.y = y; this.w = 18; this.h = 30;
@@ -637,20 +651,16 @@ class RetroPhone {
     const sx = Math.floor(this.x - cameraX);
     const sy = Math.floor(this.y + Math.sin(this.anim) * 3);
 
-    // Выдвижная антенна сверху
     pxRect(ctx, sx + 12, sy - 8, 3, 8, '#adb5bd');
     pxRect(ctx, sx + 11, sy - 10, 5, 3, '#ffcc00');
 
-    // Черный контур и серый корпус "кирпича"
     pxRect(ctx, sx, sy, 18, 28, '#000');
     pxRect(ctx, sx + 2, sy + 2, 14, 24, '#495057');
-    pxRect(ctx, sx + 2, sy + 2, 4, 24, '#6c757d'); // блик
+    pxRect(ctx, sx + 2, sy + 2, 4, 24, '#6c757d');
 
-    // Зелёный монохромный экранчик
     pxRect(ctx, sx + 4, sy + 4, 10, 7, '#00ff66');
     pxRect(ctx, sx + 5, sy + 6, 6, 2, '#004b23');
 
-    // Кнопки телефона
     pxRect(ctx, sx + 4, sy + 14, 2, 2, '#f8f9fa');
     pxRect(ctx, sx + 8, sy + 14, 2, 2, '#f8f9fa');
     pxRect(ctx, sx + 12, sy + 14, 2, 2, '#f8f9fa');
@@ -665,7 +675,6 @@ class RetroPhone {
   }
 }
 
-// 8-БИТНЫЙ АСФАЛЬТ, БОРДЮРЫ И БОКСЫ
 class StreetBlock {
   constructor(x, y, w, h, isBlock = false, hasPhone = false) {
     this.x = x; this.y = y; this.w = w; this.h = h;
@@ -685,7 +694,6 @@ class StreetBlock {
     const sy = Math.floor(this.y + this.bumpY);
 
     if (this.isBlock) {
-      // Деревянный ящик с рынка с "?"
       pxRect(ctx, sx, sy, this.w, this.h, '#000');
       pxRect(ctx, sx + 3, sy + 3, this.w - 6, this.h - 6, this.hasPhone ? '#d97706' : '#57534e');
       pxRect(ctx, sx + 3, sy + 3, this.w - 6, 4, this.hasPhone ? '#fbbf24' : '#78716c');
@@ -695,7 +703,6 @@ class StreetBlock {
         ctx.fillText('?', sx + 12, sy + 27);
       }
     } else {
-      // Асфальт и черно-белый бордюр
       pxRect(ctx, sx, sy, this.w, this.h, '#262626');
       pxRect(ctx, sx, sy, this.w, 8, '#a3a3a3');
       pxRect(ctx, sx, sy + 8, this.w, 4, '#000');
@@ -706,7 +713,6 @@ class StreetBlock {
   }
 }
 
-// 8-БИТНЫЙ БАНДИТ В КОЖАНКЕ С ДУБИНКОЙ
 class BanditEnemy {
   constructor(x, y, range = 160, speed = 1.6) {
     this.x = x; this.y = y; this.startX = x;
@@ -729,39 +735,32 @@ class BanditEnemy {
     const sy = Math.floor(this.y);
 
     if (!this.alive) {
-      // Поверженный бандит на асфальте
       pxRect(ctx, sx - 6, sy + 36, 46, 12, '#1a1a1a');
       pxRect(ctx, sx + 4, sy + 38, 12, 8, '#ffcdb2');
-      pxRect(ctx, sx + 30, sy + 42, 16, 4, '#5c4033'); // упавшая дубинка
+      pxRect(ctx, sx + 30, sy + 42, 16, 4, '#5c4033');
     } else {
       const facingLeft = this.speed < 0;
 
-      // Голова в черной вязаной шапке
       pxRect(ctx, sx + 10, sy + 4, 16, 13, '#ffcdb2');
       pxRect(ctx, sx + 9, sy + 0, 18, 6, '#111111');
-      // Сердитые брови и глаза
       pxRect(ctx, sx + (facingLeft ? 11 : 19), sy + 9, 5, 3, '#000');
 
-      // Черная кожаная куртка ("косуха")
       pxRect(ctx, sx + 7, sy + 17, 22, 19, '#171717');
-      pxRect(ctx, sx + 15, sy + 17, 6, 19, '#404040'); // футболка под курткой
+      pxRect(ctx, sx + 15, sy + 17, 6, 19, '#404040');
 
-      // Деревянная дубинка / бита в руке
       const batX = facingLeft ? sx - 4 : sx + 32;
       pxRect(ctx, batX, sy + 4, 6, 22, '#6f4e37');
-      pxRect(ctx, batX - 1, sy + 2, 8, 8, '#8b5a2b'); // утолщение дубинки
-      pxRect(ctx, facingLeft ? sx + 2 : sx + 28, sy + 22, 6, 5, '#ffcdb2'); // кулак
+      pxRect(ctx, batX - 1, sy + 2, 8, 8, '#8b5a2b');
+      pxRect(ctx, facingLeft ? sx + 2 : sx + 28, sy + 22, 6, 5, '#ffcdb2');
 
-      // Спортивные штаны с лампасами (абибас)
       pxRect(ctx, sx + 9, sy + 36, 7, 12, '#1e293b');
       pxRect(ctx, sx + 20, sy + 36, 7, 12, '#1e293b');
-      pxRect(ctx, sx + 11, sy + 36, 2, 12, '#ffffff'); // белая полоска
+      pxRect(ctx, sx + 11, sy + 36, 2, 12, '#ffffff');
       pxRect(ctx, sx + 22, sy + 36, 2, 12, '#ffffff');
     }
   }
 }
 
-// 8-БИТНЫЙ ФИНИШ: БРАТОК У ЧЁРНОГО БУМЕРА 90-Х
 class BeemerFinish {
   constructor(x, y) {
     this.x = x;
@@ -773,7 +772,6 @@ class BeemerFinish {
     const sx = Math.floor(this.x - cameraX);
     const sy = Math.floor(this.y);
 
-    // Стоящий рядом товарищ в малиновом пиджаке
     const bx = sx + 8;
     const by = sy + 14;
     pxRect(ctx, bx + 6, by, 14, 12, '#ffcdb2');
@@ -781,20 +779,15 @@ class BeemerFinish {
     pxRect(ctx, bx + 4, by + 12, 18, 22, '#b51748');
     pxRect(ctx, bx + 6, by + 34, 14, 16, '#1a1a2e');
 
-    // Черный тонированный седан 90-х ("Бумер")
     const cx = sx + 34;
     const cy = sy + 22;
-    // Крыша и стойки
     pxRect(ctx, cx + 18, cy, 56, 18, '#0a0a0a');
-    pxRect(ctx, cx + 22, cy + 3, 22, 13, '#1e293b'); // переднее тонированное стекло
-    pxRect(ctx, cx + 48, cy + 3, 22, 13, '#1e293b'); // заднее тонированное стекло
-    // Кузов
+    pxRect(ctx, cx + 22, cy + 3, 22, 13, '#1e293b');
+    pxRect(ctx, cx + 48, cy + 3, 22, 13, '#1e293b');
     pxRect(ctx, cx, cy + 16, 96, 22, '#0a0a0a');
-    pxRect(ctx, cx + 2, cy + 22, 92, 3, '#404040'); // молдинг
-    // Фары и поворотники
+    pxRect(ctx, cx + 2, cy + 22, 92, 3, '#404040');
     pxRect(ctx, cx, cy + 20, 6, 6, '#ffcc00');
     pxRect(ctx, cx + 90, cy + 20, 6, 6, '#ff2a55');
-    // Колеса с литыми дисками
     pxRect(ctx, cx + 12, cy + 32, 18, 16, '#000');
     pxRect(ctx, cx + 16, cy + 36, 10, 8, '#cbd5e1');
     pxRect(ctx, cx + 66, cy + 32, 18, 16, '#000');
@@ -825,7 +818,6 @@ function buildLevel() {
   platforms = []; enemies = []; floatingPhones = []; levelWidth = 6800;
   groundY = Math.max(260, Math.floor(canvas.height * 0.66));
 
-  // Участки асфальта с ямами на дороге
   const roadSections = [
     { x: 0, w: 850 },
     { x: 1050, w: 900 },
@@ -838,14 +830,12 @@ function buildLevel() {
     platforms.push(new StreetBlock(seg.x, groundY, seg.w, canvas.height - groundY + 120));
   });
 
-  // Плиты перекрытий над ямами
   platforms.push(new StreetBlock(925, groundY - 60, 95, 22));
   platforms.push(new StreetBlock(2025, groundY - 65, 95, 22));
   platforms.push(new StreetBlock(3175, groundY - 70, 95, 22));
   platforms.push(new StreetBlock(4325, groundY - 65, 95, 22));
   platforms.push(new StreetBlock(5475, groundY - 70, 95, 22));
 
-  // Рыночные ящики "?"
   for (let x = 320; x < 6200; x += 240) {
     const inPit = (x > 800 && x < 1100) || (x > 1900 && x < 2200) || 
                   (x > 3050 && x < 3350) || (x > 4200 && x < 4500) || 
@@ -855,7 +845,6 @@ function buildLevel() {
     }
   }
 
-  // Старые мобильные телефоны по пути
   for (let cx = 160; cx < 6300; cx += 95) {
     const inPit = (cx > 820 && cx < 1080) || (cx > 1920 && cx < 2180) || 
                   (cx > 3070 && cx < 3330) || (cx > 4220 && cx < 4480) || 
@@ -865,7 +854,6 @@ function buildLevel() {
     }
   }
 
-  // Дуги телефонов над ямами
   const pitArcs = [
     { startX: 840, endX: 1060, peakY: groundY - 120 },
     { startX: 1940, endX: 2160, peakY: groundY - 125 },
@@ -882,19 +870,15 @@ function buildLevel() {
     }
   });
 
-  // Бандиты с дубинками
   const banditSpots = [380, 620, 1280, 1620, 2380, 2780, 3520, 3960, 4680, 5120, 5820, 6160];
   banditSpots.forEach(ex => {
     enemies.push(new BanditEnemy(ex, groundY - 48, 100, 1.4 + (ex / 6500)));
   });
 
-  // Финиш: черный бумер и свой человек
   beemerFinish = new BeemerFinish(6460, groundY - 70);
 }
 
-// 8-БИТНЫЙ ЗАДНИЙ ФОН 90-Х: ПАНЕЛЬНЫЕ МНОГОЭТАЖКИ, РЫНОК И ЛАРЬКИ
 function draw90sBackground(ctx) {
-  // Закатное фиолетово-малиновое небо 90-х
   const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
   skyGrad.addColorStop(0, '#180d29');
   skyGrad.addColorStop(0.55, '#3c1e4a');
@@ -902,7 +886,6 @@ function draw90sBackground(ctx) {
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, canvas.width, groundY);
 
-  // 1. ДАЛЬНИЙ ПЛАН: ПАНЕЛЬНЫЕ МНОГОЭТАЖКИ (ХРУЩЁВКИ / ДЕВЯТИЭТАЖКИ)
   const panelOff = -cameraX * 0.2;
   for (let b = 0; b < 14; b++) {
     const bx = panelOff + b * 240;
@@ -910,15 +893,12 @@ function draw90sBackground(ctx) {
     const by = groundY - bh;
     const bw = 180;
 
-    // Бетонная коробка дома
     pxRect(ctx, bx, by, bw, bh, '#232536');
-    pxRect(ctx, bx, by, bw, 6, '#383b54'); // крыша
-    // Швы между панелями
+    pxRect(ctx, bx, by, bw, 6, '#383b54');
     for (let py = by + 24; py < groundY; py += 24) {
       pxRect(ctx, bx, py, bw, 2, '#181926');
     }
 
-    // Светящиеся и тёмные окна квартир
     for (let wy = by + 12; wy < groundY - 24; wy += 24) {
       for (let wx = bx + 14; wx < bx + bw - 20; wx += 26) {
         const isLit = ((wx + wy + b * 7) % 5 === 0);
@@ -927,51 +907,42 @@ function draw90sBackground(ctx) {
     }
   }
 
-  // 2. СРЕДНИЙ ПЛАН: ВЕЩЕВОЙ РЫНОК И КОММЕРЧЕСКИЕ ЛАРЬКИ 90-Х
   const streetOff = -cameraX * 0.45;
   for (let s = 0; s < 16; s++) {
     const sx = streetOff + s * 340 + 40;
 
     if (s % 2 === 0) {
-      // КОММЕРЧЕСКИЙ ЛАРЁК ("ЛАРЕК 24" / "КАССЕТЫ")
       const kw = 110;
       const kh = 76;
       const ky = groundY - kh;
 
       pxRect(ctx, sx, ky, kw, kh, '#000');
-      pxRect(ctx, sx + 3, ky + 3, kw - 6, kh - 3, '#1d3557'); // синий металлический корпус
-      // Козырек и вывеска
+      pxRect(ctx, sx + 3, ky + 3, kw - 6, kh - 3, '#1d3557');
       pxRect(ctx, sx - 4, ky - 14, kw + 8, 16, '#e63946');
       ctx.fillStyle = '#ffcc00';
       ctx.font = '7px "Press Start 2P"';
       ctx.fillText(s % 4 === 0 ? 'ЛАРЕК 24' : 'КАССЕТЫ', sx + 14, ky - 3);
 
-      // Витрина с решеткой и товарами
       pxRect(ctx, sx + 16, ky + 14, 78, 34, '#fefae0');
       pxRect(ctx, sx + 22, ky + 20, 14, 10, '#ff2a55');
       pxRect(ctx, sx + 42, ky + 20, 14, 10, '#00ff66');
       pxRect(ctx, sx + 62, ky + 20, 14, 10, '#3a86ff');
-      // Окошко выдачи
       pxRect(ctx, sx + 44, ky + 34, 22, 14, '#111');
     } else {
-      // ПАЛАТКА ВЕЩЕВОГО РЫНКА С ПОЛОСАТЫМ ТЕНТОМ
       const mw = 130;
       const mh = 68;
       const my = groundY - mh;
 
-      // Опоры палатки
       pxRect(ctx, sx + 6, my + 16, 4, mh - 16, '#94a3b8');
       pxRect(ctx, sx + mw - 10, my + 16, 4, mh - 16, '#94a3b8');
 
-      // Полосатый красно-белый тент крыши
       for (let tx = 0; tx < mw; tx += 13) {
         pxRect(ctx, sx + tx, my, 13, 18, (tx / 13) % 2 === 0 ? '#e63946' : '#f8f9fa');
       }
 
-      // Прилавок с товаром ("джинсы / кроссовки")
       pxRect(ctx, sx + 4, groundY - 26, mw - 8, 26, '#5c4033');
-      pxRect(ctx, sx + 14, groundY - 34, 24, 8, '#3a86ff'); // стопка джинсов
-      pxRect(ctx, sx + 50, groundY - 34, 24, 8, '#ffcc00'); // коробки
+      pxRect(ctx, sx + 14, groundY - 34, 24, 8, '#3a86ff');
+      pxRect(ctx, sx + 50, groundY - 34, 24, 8, '#ffcc00');
       pxRect(ctx, sx + 86, groundY - 34, 24, 8, '#ff2a55');
     }
   }
@@ -1001,7 +972,6 @@ function gameLoop() {
     if (cameraX < 0) cameraX = 0;
     if (cameraX > levelWidth - canvas.width) cameraX = levelWidth - canvas.width;
 
-    // Сбор старых мобильных телефонов
     floatingPhones.forEach(phone => {
       if (!phone.collected) {
         phone.update();
@@ -1019,7 +989,6 @@ function gameLoop() {
       }
     });
 
-    // Столкновение с бандитами: прыжок сверху побеждает, столкновение сбоку отнимает жизнь
     enemies.forEach(e => {
       e.update();
       if (e.alive) {
@@ -1221,12 +1190,16 @@ function renderLeaderboard() {
 function showScreen(id) { hideAllScreens(); document.getElementById(id).classList.remove('hidden'); }
 function hideAllScreens() { document.querySelectorAll('.screen-overlay').forEach(el => el.classList.add('hidden')); }
 
-document.getElementById('admin-btn').onclick = (e) => {
-  e.stopPropagation();
+function openAdminPanel(e) {
+  if (e) e.stopPropagation();
   document.getElementById('admin-modal').classList.remove('hidden');
   document.getElementById('admin-auth-box').classList.remove('hidden');
   document.getElementById('admin-panel-box').classList.add('hidden');
-};
+}
+
+document.getElementById('admin-btn').onclick = openAdminPanel;
+document.getElementById('start-admin-btn').onclick = openAdminPanel;
+
 document.getElementById('admin-close-btn').onclick = (e) => {
   e.stopPropagation();
   document.getElementById('admin-modal').classList.add('hidden');
